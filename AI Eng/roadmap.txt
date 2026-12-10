@@ -1,0 +1,88 @@
+1. Python foundations
+Async (asyncio, httpx), generators and streaming
+Type hints and Pydantic (the backbone of structured outputs)
+FastAPI, packaging (uv/pip), testing (pytest)
+Working with JSON, schemas, and retries/backoff
+2. LLM fundamentals
+Tokens, context windows, sampling (temperature, top-p), stop sequences
+Chat message formats (system/user/assistant/tool roles)
+Structured outputs / JSON mode and tool (function) calling
+Reasoning/thinking models and when to use them
+Streaming, prompt caching, batching
+Cost, latency and quality trade-offs when choosing a model
+Multimodal inputs (images, PDFs, audio)
+3. Prompt and context engineering
+System prompt design, few-shot examples, output formatting
+Deciding what goes into the context window, and in what order
+Context compression, summarization, and avoiding "context rot"
+This is now arguably more important than prompt wording itself.
+4. Retrieval (RAG)
+Embeddings, vector search (pgvector, Qdrant, Pinecone, etc.)
+Chunking strategies, metadata filtering
+Hybrid search (BM25 plus vectors) and reranking
+Query rewriting and multi-step retrieval
+Graph RAG and knowledge graphs
+Agentic retrieval, where the model decides what to search
+5. Tools and integrations
+Designing good tool schemas and descriptions (this affects accuracy a lot)
+MCP (Model Context Protocol): building and consuming servers
+Web search, code execution, browser/computer use, database and API tools
+Error handling when tools fail or return huge outputs
+6. Agents
+The core loop: model → tool call → result → model, until done
+Workflows vs. true agents (prefer simple workflows when they work)
+Patterns: prompt chaining, routing, parallelization, orchestrator-workers, evaluator-optimizer
+Planning, ReAct, reflection
+Multi-agent and subagents (mainly useful for isolating context)
+Human-in-the-loop approvals
+Frameworks: LangGraph, vendor agent SDKs, PydanticAI, etc. Learn the raw loop first so you understand what they hide.
+7. The harness (everything around the model)
+
+This is the runtime that makes an agent usable:
+
+The loop itself, plus stop conditions and max-step limits
+Tool registry and tool execution
+Context management: compaction, truncating tool output, what to keep or drop
+Memory: short-term (scratchpad, todo lists), long-term (files, DB, memory stores)
+Filesystem and shell access as a working environment
+Sandboxing and permissions (what the agent may and may not do)
+Hooks, skills/instruction files, and checkpointing/resume
+Long-running and background tasks, retries, and recovery from failure
+Parallel tool calls and subagent orchestration
+
+Claude Code-style tools are good real-world examples of a harness to study.
+
+8. Evals and observability
+Building eval datasets from real failures
+LLM-as-judge, rubric grading, and programmatic checks
+Regression testing when you change prompts or models
+Tracing (Langfuse, LangSmith, OpenTelemetry), logging token usage and cost
+Evaluating agents end to end (task success, steps taken, cost per task)
+9. Safety and guardrails
+Prompt injection (especially via tool results and web content)
+Least-privilege tool access, confirmation for destructive actions
+PII handling, output validation, moderation
+Rate limiting and abuse prevention
+10. Production and infrastructure
+APIs and streaming responses (SSE/WebSockets)
+Queues and background workers (Celery, Redis, etc.)
+Postgres, Redis, object storage; Docker and cloud deployment
+Caching, fallbacks across models/providers, timeouts
+Cost control and monitoring
+11. Models beyond APIs (a later stage)
+Open-weight models, Ollama, vLLM, quantization
+Fine-tuning (LoRA/SFT), distillation, and when fine-tuning is not the answer
+Embedding model selection and rerankers
+12. Product side
+UX for latency and streaming, showing agent progress
+Approval flows, error states, and trust-building
+Turning a demo into something that works reliably on messy real inputs
+Suggested learning order
+Python plus raw API calls, with tool calling and structured outputs
+A simple RAG pipeline with evals
+Write your own agent loop from scratch (~100 lines)
+Add context management, memory, and sandboxed tools, which is where harness thinking starts
+Tracing, evals, and guardrails
+Frameworks, MCP, and multi-agent patterns once the basics are solid
+
+Most of the day-to-day value is in steps 3-5: reliable tool design, context management, and evals. These matter more than knowing many frameworks.
