@@ -1,7 +1,4 @@
 from fastapi import FastAPI, Request
-from fastapi.templating import Jinja2Templates
-
-templates = Jinja2Templates(directory="templates")
 
 app = FastAPI()
 
@@ -26,20 +23,21 @@ students = [
     }
 ]
 
-@app.get("/")
-def show(request : Request):
-    return templates.TemplateResponse(request, "home.html")
-
-#@app.get("/batch")
-#def show_s():
-#    return student["age"]
-
 @app.get("/batch/{id}")
 def show_s(id : str):
     for s in students:
         if(s.get("name") == id):
-            return s
+            global cur
+            cur = s
+            return {"original : ": s}
+     
+    
 
     return {"message" : "not found"}
 
+@app.post("/")
+def update():
+    cur["name"] = cur["name"] + "shamra"
+    cur["age"] = 99
+    return {"updated: ": cur}
 
